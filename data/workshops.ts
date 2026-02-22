@@ -1,0 +1,42 @@
+import { Workshop } from "@/types/workshop";
+
+export const workshops: Workshop[] = [
+  {
+    id: "bento-1",
+    title: "Atelier Bentô Cake",
+    subtitle: "Décoration & pochage",
+    dateISO: "2026-02-14T14:00:00+01:00",
+    duration: "2h",
+    priceEUR: 45,
+    location: "Rouen",
+    image: "https://me7aitdbxq.ufs.sh/f/2wsMIGDMQRdYMNjMlBUYHaeYpxduXPVNwf8mnFA61L7rkcoS",
+    tag: "Populaire",
+    description: "Repars avec ton bentô cake + techniques de poche.",
+    bookingUrl: "#",
+  },
+  {
+    id: "peinture-1",
+    title: "Atelier Peinture",
+    subtitle: "Acrylique – débutant",
+    dateISO: "2026-02-22T11:00:00+01:00",
+    duration: "2h",
+    priceEUR: 30,
+    location: "Rouen",
+    image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1600&q=80",
+    tag: "Nouveau",
+    description: "Couleurs, composition, et une toile à emporter.",
+    bookingUrl: "#",
+  },
+  {
+    id: "bijoux-1",
+    title: "Atelier Bijoux",
+    subtitle: "Perles & charms",
+    dateISO: "2026-03-01T15:00:00+01:00",
+    duration: "1h30",
+    priceEUR: 25,
+    location: "Rouen",
+    image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=1600&q=80",
+    description: "Crée un bracelet + un collier selon ton style.",
+    bookingUrl: "#",
+  },
+];
