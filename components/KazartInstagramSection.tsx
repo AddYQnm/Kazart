@@ -1,115 +1,153 @@
-import Image from "next/image";
 
-type InstaTile = {
-  src: string;
-  alt: string;
-  href?: string; // lien vers le post ou le profil
+"use client";
+
+import { useEffect, useState } from "react";
+
+type InstagramPost = {
+  id: string;
+  caption: string;
+  type: "IMAGE" | "VIDEO" | "CAROUSEL_ALBUM";
+  image: string;
+  permalink: string;
+  timestamp: string;
 };
 
-const INSTAGRAM_TILES: InstaTile[] = [
-  { src: "/kazart/strip/01.jpeg", alt: "KAZART Instagram 1", href: "#" },
-  { src: "/kazart/strip/02.jpeg", alt: "KAZART Instagram 2", href: "#" },
-  { src: "/kazart/strip/03.jpeg", alt: "KAZART Instagram 3", href: "#" },
-  { src: "/kazart/strip/04.jpeg", alt: "KAZART Instagram 4", href: "#" },
-  { src: "/kazart/strip/05.jpeg", alt: "KAZART Instagram 5", href: "#" },
-  { src: "/kazart/strip/01.jpeg", alt: "KAZART Instagram 6", href: "#" },
-  { src: "/kazart/strip/02.jpeg", alt: "KAZART Instagram 7", href: "#" },
-  { src: "/kazart/strip/03.jpeg", alt: "KAZART Instagram 8", href: "#" },
-];
+const INSTAGRAM_URL = "https://www.instagram.com/";
 
 export default function KazartInstagramSection() {
+  const [posts, setPosts] = useState<InstagramPost[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadInstagram() {
+      try {
+        const response = await fetch("/api/instagram");
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || "Instagram indisponible");
+        }
+
+        if (active) {
+          setPosts(result.data ?? []);
+        }
+      } catch {
+        if (active) setError(true);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    loadInstagram();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
-    <section className="relative overflow-hidden bg-[#0b0b0c]">
-      {/* mood bg */}
+    <section className="relative overflow-hidden bg-[#54151f]">
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.10),transparent_55%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.95)_85%)] opacity-90" />
-        <div className="absolute inset-0 opacity-[0.06] mix-blend-overlay bg-[url('/noise.png')] bg-repeat" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#54151f] via-[#682536] to-[#32090c]" />
+        <div className="absolute -left-40 top-0 h-[400px] w-[400px] rounded-full bg-[#ee9eb5]/15 blur-[120px]" />
+        <div className="absolute -right-40 bottom-0 h-[400px] w-[400px] rounded-full bg-[#a43c59]/20 blur-[120px]" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-6 py-16 md:py-24">
-        {/* Header */}
-        <div className="flex items-end justify-between gap-6">
-          <div className="text-white/70">
-            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-              <path d="M10 10H34V34" stroke="currentColor" strokeWidth="2" />
-              <path d="M34 10L10 34" stroke="currentColor" strokeWidth="2" />
-            </svg>
-          </div>
-
-          <div className="hidden md:block text-[10px] uppercase tracking-[0.22em] text-white/55">
-            INSTAGRAM • KAZART
-          </div>
-        </div>
-
-        {/* Big title (same editorial vibe) */}
-        <h2 className="mt-6 text-white/90 font-semibold tracking-tight leading-[0.85] text-[clamp(56px,9vw,140px)]">
-          INSTAGRAM
-        </h2>
-
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-[10px] uppercase tracking-[0.22em] text-white/60">
-            @kazart • ateliers • événements • coulisses
-          </p>
+      <div className="relative mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <h2 className="text-[clamp(48px,8vw,108px)] font-semibold leading-[0.88] tracking-[-0.065em] text-[#F7EEE9]">
+            Nos petits
+            <br />
+            <span className="font-serif font-normal italic text-[#ee9eb5]">
+              moments.
+            </span>
+          </h2>
 
           <a
-            href="https://instagram.com/"
+            href={INSTAGRAM_URL}
             target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center rounded-full border border-white/12 bg-white/5 px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-white/80 hover:bg-white/10 hover:text-white transition"
+            rel="noopener noreferrer"
+            className="group inline-flex w-fit items-center gap-3 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm text-white transition duration-300 hover:bg-white hover:text-[#54151f]"
           >
-            Suivre
+            <span>Nous suivre</span>
+            <span className="transition-transform group-hover:translate-x-1">
+              ↗
+            </span>
           </a>
         </div>
 
-        <div className="mt-6 h-px w-full bg-white/15" />
+        {loading ? (
+          <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-5">
+            {Array.from({ length: 8 }).map((_, index) => (
+              <div
+                key={index}
+                className="aspect-square animate-pulse rounded-[20px] bg-white/10"
+              />
+            ))}
+          </div>
+        ) : posts.length > 0 ? (
+          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 md:mt-16 md:grid-cols-4 md:gap-5">
+            {posts.slice(0, 8).map((post) => (
+              <a
+                key={post.id}
+                href={post.permalink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Voir cette publication sur Instagram"
+                className="group relative overflow-hidden rounded-[18px] bg-white/10 md:rounded-[24px]"
+              >
+                <div className="relative aspect-square">
+                  <img
+                    src={post.image}
+                    alt={post.caption || "Publication KAZART"}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
 
-        {/* Grid */}
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-4">
-          {INSTAGRAM_TILES.map((t, idx) => (
-            <a
-              key={`${t.src}-${idx}`}
-              href={t.href ?? "https://instagram.com/"}
-              target="_blank"
-              rel="noreferrer"
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5"
-            >
-              <div className="relative aspect-square">
-                <Image
-                  src={t.src}
-                  alt={t.alt}
-                  fill
-                  sizes="(min-width: 768px) 25vw, 50vw"
-                  className="object-cover transition duration-700 group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition" />
-              </div>
+                  <div className="absolute inset-0 bg-[#32090C]/0 transition-colors duration-500 group-hover:bg-[#32090C]/25" />
 
-              {/* Hover label */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition p-3">
-                <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/45 backdrop-blur-md px-3 py-2 text-[10px] uppercase tracking-[0.22em] text-white/85">
-                  <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
-                  Voir sur Insta
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-white/20 text-white shadow-lg backdrop-blur-md">
+                      ↗
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-14 rounded-[24px] border border-white/15 bg-white/5 px-6 py-12 text-center">
+            <p className="text-sm text-[#F7EEE9]/75">
+              {error
+                ? "Les publications Instagram ne sont pas encore disponibles."
+                : "Les prochaines publications apparaîtront ici."}
+            </p>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex rounded-full bg-[#ee9eb5] px-5 py-3 text-sm font-medium text-[#32090c] transition hover:bg-[#F7EEE9]"
+            >
+              Découvrir notre Instagram ↗
             </a>
-          ))}
-        </div>
+          </div>
+        )}
 
-        {/* Bottom minimal CTA row */}
-        <div className="mt-12 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <p className="text-white/70 text-sm max-w-[70ch] leading-relaxed">
-            Une dose de paillettes au quotidien : créations, ambiances d’ateliers et annonces
-            des prochains évènements.
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-xl text-sm leading-relaxed text-[#F7EEE9]/75">
+            Des idées, des rencontres et de beaux souvenirs partagés.
           </p>
 
           <a
-            href="https://instagram.com/"
+            href={INSTAGRAM_URL}
             target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/10 px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/90 hover:bg-white/15 transition"
+            rel="noopener noreferrer"
+            className="text-sm font-medium text-[#F7EEE9] transition-colors hover:text-[#ee9eb5]"
           >
-            Ouvrir Instagram →
+            Retrouver KAZART sur Instagram ↗
           </a>
         </div>
       </div>

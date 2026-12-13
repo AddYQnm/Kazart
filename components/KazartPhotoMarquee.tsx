@@ -1,64 +1,58 @@
-// app/components/KazartPhotoMarquee.tsx
+
 "use client";
 
 import Image from "next/image";
 
-type Photo = { src: string; alt: string };
+type Photo = {
+  src: string;
+  alt: string;
+};
 
 const PHOTOS: Photo[] = [
-  { src: "/kazart/strip/01.jpeg", alt: "KAZART 1" },
-  { src: "/kazart/strip/02.jpeg", alt: "KAZART 2" },
-  { src: "/kazart/strip/03.jpeg", alt: "KAZART 3" },
-  { src: "/kazart/strip/04.jpeg", alt: "KAZART 4" },
-  { src: "/kazart/strip/05.jpeg", alt: "KAZART 5" },
-  // ajoute toutes tes photos ici
+  { src: "/kazart/strip/01.jpeg", alt: "Atelier créatif KAZART" },
+  { src: "/kazart/strip/02.jpeg", alt: "Moment de création KAZART" },
+  { src: "/kazart/strip/03.jpeg", alt: "Atelier artistique KAZART" },
+  { src: "/kazart/strip/04.jpeg", alt: "Activité créative KAZART" },
+  { src: "/kazart/strip/05.jpeg", alt: "Moment partagé chez KAZART" },
 ];
 
 export default function KazartPhotoMarquee() {
   return (
-    <section className="relative overflow-hidden bg-[#4a0f12] py-10">
-      {/* subtle bg */}
+    <section className="relative overflow-hidden bg-[#F7EEE9] py-14 md:py-20">
+
+      {/* SOFT BACKGROUND */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-black/18" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.06),transparent_60%)]" />
+        <div className="absolute left-1/2 top-1/2 h-[350px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#EE9EB5]/15 blur-[120px]" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-6">
-        <div className="flex items-end justify-between gap-6">
-          <p className="text-[10px] uppercase tracking-[0.22em] text-white/60">
-            GALERIE KAZART
-          </p>
-          <p className="text-[10px] uppercase tracking-[0.22em] text-white/45">
-            ateliers • événements • moments
-          </p>
-        </div>
-      </div>
+      {/* PHOTO MARQUEE */}
+      <div className="relative">
 
-      <div className="relative mt-6">
-        {/* edge fades */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#4a0f12] to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#4a0f12] to-transparent z-10" />
+        {/* EDGE FADE */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#F7EEE9] to-transparent sm:w-24 md:w-36" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#F7EEE9] to-transparent sm:w-24 md:w-36" />
 
         <div className="overflow-hidden">
-          {/* TRACK: 2 rails identiques => boucle parfaite */}
           <div className="kazart-track flex w-max hover:[animation-play-state:paused]">
+
             <Rail photos={PHOTOS} />
             <Rail photos={PHOTOS} ariaHidden />
+
           </div>
         </div>
       </div>
 
       <style jsx>{`
         .kazart-track {
-          animation: kazartMarquee 28s linear infinite;
+          animation: kazartMarquee 36s linear infinite;
           will-change: transform;
         }
 
         @keyframes kazartMarquee {
-          0% {
+          from {
             transform: translateX(0);
           }
-          100% {
+          to {
             transform: translateX(-50%);
           }
         }
@@ -83,28 +77,33 @@ function Rail({
 }) {
   return (
     <div
-      className="flex gap-3 pr-3"
+      className="flex items-center gap-3 pr-3 sm:gap-5 sm:pr-5"
       aria-hidden={ariaHidden ? true : undefined}
     >
-      {photos.map((p, idx) => (
+      {photos.map((photo, index) => (
         <div
-          key={`${p.src}-${idx}-${ariaHidden ? "dup" : "main"}`}
-          className={[
-            "relative overflow-hidden border border-white/10 bg-white/5",
-            // IMPORTANT: mobile bien visible (pas minuscule)
-            // -> utilise clamp pour garder une vraie présence sur petit écran
-            "h-[clamp(190px,44vw,240px)] w-[clamp(150px,34vw,190px)]",
-            "md:h-[260px] md:w-[200px]",
-          ].join(" ")}
+          key={`${photo.src}-${index}-${ariaHidden ? "dup" : "main"}`}
+          className="
+            group relative
+            h-[clamp(190px,42vw,250px)]
+            w-[clamp(155px,35vw,205px)]
+            shrink-0 overflow-hidden
+            rounded-[18px]
+            bg-[#E8D4D3]
+            shadow-[0_12px_35px_rgba(84,21,31,0.10)]
+            sm:rounded-[22px]
+            md:h-[280px] md:w-[220px]
+          "
         >
           <Image
-            src={p.src}
-            alt={p.alt}
+            src={photo.src}
+            alt={photo.alt}
             fill
-            className="object-cover"
-            sizes="(min-width: 768px) 200px, 40vw"
+            sizes="(min-width: 768px) 220px, 40vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-black/10" />
+
+          <div className="absolute inset-0 bg-[#54151F]/[0.03] transition-colors duration-500 group-hover:bg-transparent" />
         </div>
       ))}
     </div>

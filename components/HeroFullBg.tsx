@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable react-hooks/set-state-in-effect */
+
 "use client";
 
 import Image from "next/image";
@@ -9,148 +8,134 @@ export function HeroFullBg() {
   const [mounted, setMounted] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
 
-  useEffect(() => setMounted(true), []);
-
-  // subtle parallax on mouse (desktop only)
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
 
     const onMove = (e: MouseEvent) => {
-      const rect = el.getBoundingClientRect();
-      const nx = (e.clientX - (rect.left + rect.width / 2)) / rect.width; // -0.5..0.5
-      const ny = (e.clientY - (rect.top + rect.height / 2)) / rect.height; // -0.5..0.5
-      el.style.setProperty("--px", `${nx * 10}px`);
-      el.style.setProperty("--py", `${ny * 8}px`);
+      const rect = section.getBoundingClientRect();
+
+      const x = (e.clientX - (rect.left + rect.width / 2)) / rect.width;
+      const y = (e.clientY - (rect.top + rect.height / 2)) / rect.height;
+
+      section.style.setProperty("--px", `${x * 8}px`);
+      section.style.setProperty("--py", `${y * 6}px`);
     };
 
     window.addEventListener("mousemove", onMove);
+
     return () => window.removeEventListener("mousemove", onMove);
   }, []);
 
   return (
     <section
-      ref={sectionRef as any}
-      className="relative min-h-[100svh] w-full overflow-hidden bg-black"
+      ref={sectionRef}
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#19090d]"
       style={
         {
-          // for parallax
-          ["--px" as any]: "0px",
-          ["--py" as any]: "0px",
+          "--px": "0px",
+          "--py": "0px",
         } as React.CSSProperties
       }
     >
-      {/* Background image (FULL SCREEN, no right border) */}
-      <div
-        className={[
-          "absolute inset-0",
-          "translate-x-[var(--px)] translate-y-[var(--py)]",
-          "transition-transform duration-300 ease-out",
-        ].join(" ")}
-      >
+      {/* BACKGROUND IMAGE */}
+      <div className="absolute inset-[-10px] translate-x-[var(--px)] translate-y-[var(--py)] transition-transform duration-300 ease-out">
         <Image
-          src="/kazart/pdp10.png"
-          alt="KAZART — atelier créatif"
+          src="/kazart/hero.jpg"
+          alt="Atelier créatif KAZART"
           fill
           priority
           sizes="100vw"
           className="object-cover object-center"
         />
-        {/* film / contrast */}
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10" />
+
+        <div className="absolute inset-0 bg-[#21090e]/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#19090d]/85 via-[#19090d]/20 to-black/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#32090c]/30 via-transparent to-transparent" />
       </div>
 
-      {/* Content */}
+      {/* CONTENT */}
       <div className="relative z-10 flex min-h-[100svh] items-end">
-        <div className="mx-auto w-full max-w-7xl px-6 pb-14 md:pb-20">
-          {/* top micro line */}
-          <div
+        <div className="mx-auto w-full max-w-7xl px-6 pb-16 md:pb-24">
+
+          {/* HEADLINE */}
+          <h1
             className={[
-              "inline-flex items-center gap-3",
-              "text-[10px] uppercase tracking-[0.28em] text-white/70",
+              "max-w-5xl text-white",
+              "font-semibold tracking-[-0.055em] leading-[0.91]",
+              "text-[clamp(46px,7.5vw,108px)]",
               mounted ? "animate-[heroIn_900ms_ease-out_both]" : "",
             ].join(" ")}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
-            Rouen • Ateliers créatifs • Expériences
-          </div>
-
-          {/* headline */}
-          <h1
-            className={[
-              "mt-5 max-w-4xl text-white",
-              "font-semibold tracking-tight leading-[0.9]",
-              "text-[clamp(40px,6vw,84px)]",
-              mounted ? "animate-[heroIn_900ms_ease-out_both] [animation-delay:120ms]" : "",
-            ].join(" ")}
-          >
-            Crée. Respire.
-            <span className="text-white/85"> Recommence.</span>
+            Une parenthèse
+            <br />
+            <span className="font-serif font-normal italic text-[#f0b5c5]">
+              créative.
+            </span>
           </h1>
 
-          {/* subtitle */}
+          {/* DESCRIPTION */}
           <p
             className={[
-              "mt-6 max-w-xl text-white/75",
-              "text-[15px] leading-relaxed md:text-[16px]",
-              mounted ? "animate-[heroIn_900ms_ease-out_both] [animation-delay:220ms]" : "",
+              "mt-7 max-w-lg text-[#fff8f5]/80",
+              "text-[15px] leading-7 md:text-base",
+              mounted
+                ? "animate-[heroIn_900ms_ease-out_both] [animation-delay:150ms]"
+                : "",
             ].join(" ")}
           >
-            Des ateliers pour te ressourcer autrement : une parenthèse créative,
-            une vibe, une œuvre à emporter.
+            Des ateliers pour te ressourcer autrement : une parenthèse
+            créative, une vibe, une œuvre à emporter.
           </p>
 
-          {/* CTAs */}
+          {/* ACTIONS */}
           <div
             className={[
               "mt-9 flex flex-wrap gap-3",
-              mounted ? "animate-[heroIn_900ms_ease-out_both] [animation-delay:320ms]" : "",
+              mounted
+                ? "animate-[heroIn_900ms_ease-out_both] [animation-delay:300ms]"
+                : "",
             ].join(" ")}
           >
             <a
               href="/reservation"
-              className="rounded-full bg-white px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-black hover:bg-white/90 transition"
+              className="inline-flex items-center justify-center rounded-full bg-[#ee9eb5] px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#32090c] transition duration-300 hover:bg-[#f7eee9] hover:-translate-y-0.5"
             >
               Réserver un atelier
             </a>
+
             <a
               href="/planning"
-              className="rounded-full border border-white/20 bg-white/5 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/90 backdrop-blur-md hover:bg-white/10 transition"
+              className="inline-flex items-center justify-center rounded-full border border-white/40 bg-white/5 px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.15em] text-white backdrop-blur-md transition duration-300 hover:border-[#ee9eb5] hover:bg-[#ee9eb5]/15 hover:-translate-y-0.5"
             >
               Voir le planning
             </a>
           </div>
 
-          {/* bottom hint */}
-          <div className="mt-10 flex items-center justify-between">
-            <p className="text-[10px] uppercase tracking-[0.22em] text-white/55">
-              KAZART
-            </p>
-
-            <a
-              href="#next"
-              className="group inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-white/55 hover:text-white/80 transition"
-            >
-              Scroll
-              <span className="inline-block translate-y-[1px] group-hover:translate-y-[3px] transition">
-                ↓
-              </span>
-            </a>
-          </div>
         </div>
       </div>
 
-      {/* keyframes */}
+      {/* ANIMATION */}
       <style jsx>{`
         @keyframes heroIn {
           0% {
             opacity: 0;
-            transform: translateY(14px);
+            transform: translateY(18px);
           }
           100% {
             opacity: 1;
             transform: translateY(0);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          * {
+            animation: none !important;
+            transition: none !important;
           }
         }
       `}</style>

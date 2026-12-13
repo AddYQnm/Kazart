@@ -8,10 +8,10 @@ import Image from "next/image";
 type Item = { label: string; href: string };
 
 const ITEMS: Item[] = [
+  { label: "Accueil", href: "/" },
   { label: "Planning", href: "/planning" },
-  { label: "Réserver", href: "/reservation" },
-  { label: "Privatisation", href: "/privatisation" },
-  { label: "À propos", href: "/qui-sommes-nous" },
+  { label: "Ateliers", href: "/ateliers" },
+  { label: "À propos", href: "/a-propos" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -87,9 +87,7 @@ export default function NavbarKazart() {
                 />
               </div>
 
-              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/90">
-                KAZART
-              </span>
+              
             </Link>
 
             {/* Desktop links */}

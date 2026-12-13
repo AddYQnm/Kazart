@@ -18,6 +18,7 @@ import KazartPhotoMarquee from "@/components/KazartPhotoMarquee";
 import KazartFAQ from "@/components/KazartFAQ";
 import KazartInstagramSection from "@/components/KazartInstagramSection";
 import { Atelier } from "@/data/ateliers";
+import KazartFooter from "@/components/KazartFooter";
 
 export default function Home() {
   const [open, setOpen] = useState(false);
@@ -63,6 +64,8 @@ export default function Home() {
     <KazartInstagramSection />
 
      <KazartFAQ />
+     <KazartFooter />
     </main>
+    
   );
 }
