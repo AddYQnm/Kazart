@@ -521,16 +521,6 @@ export default function AteliersPage() {
               </FormField>
 
               <div className="grid gap-5 sm:grid-cols-2">
-                <FormField label="Date">
-                  <input
-                    value={form.date_label}
-                    onChange={(event) =>
-                      updateField("date_label", event.target.value)
-                    }
-                    className="atelier-input"
-                    placeholder="15 janvier 2027"
-                  />
-                </FormField>
                 <FormField label="Lieu">
                   <input
                     value={form.location}

@@ -102,7 +102,7 @@ export function HeroFullBg() {
             ].join(" ")}
           >
             <a
-              href="/reservation"
+              href="/ateliers"
               className="inline-flex items-center justify-center rounded-full bg-[#ee9eb5] px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#32090c] transition duration-300 hover:bg-[#f7eee9] hover:-translate-y-0.5"
             >
               Réserver un atelier

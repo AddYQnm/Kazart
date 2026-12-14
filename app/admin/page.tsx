@@ -513,10 +513,10 @@ export default function AdminPage() {
                 </p>
               </div>
             </div>
-            <p className="mt-5 text-sm text-[#765b5e]">
-              Les données financières seront affichées ici après connexion
-              aux réservations confirmées.
-            </p>
+           <p className="mt-5 text-sm leading-6 text-[#765b5e]">
+            Gardez un aperçu de votre activité et retrouvez les informations
+            essentielles liées à vos ateliers.
+          </p>
           </div>
 
           <div className="rounded-2xl border border-[#32090c]/10 bg-white/60 p-5">
@@ -533,10 +533,10 @@ export default function AdminPage() {
                 </p>
               </div>
             </div>
-            <p className="mt-5 text-sm text-[#765b5e]">
-              Les inscriptions, coordonnées et statuts de paiement seront
-              connectés dans les prochaines étapes.
-            </p>
+            <p className="mt-5 text-sm leading-6 text-[#765b5e]">
+            Retrouvez les inscriptions à vos ateliers et les informations
+            essentielles concernant vos participantes.
+          </p>
           </div>
         </section>
       </div>
